@@ -45,13 +45,13 @@ export default function AboutPage() {
           {/* Right — Content */}
           <div className="md:pl-16 py-10 md:py-14 flex flex-col justify-center">
             <p className="text-xs tracking-[0.18em] uppercase text-[#999] mb-5">
-              Product Manager · Toronto
+              Product Lead · Toronto
             </p>
             <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-[#111] leading-[1.04] mb-7">
               Michael Do
             </h1>
             <p className="text-lg text-[#555] leading-relaxed mb-6">
-              Strategic product leader with 8 years building digital products
+              Strategic product leader with roughly 8 years building digital products
               at scale — across financial services, media, and SaaS.
             </p>
             <p className="text-base text-[#777] leading-relaxed mb-6">
@@ -69,7 +69,7 @@ export default function AboutPage() {
             {/* Quick facts */}
             <div className="space-y-3 border-t border-[#ebebeb] pt-8">
               {[
-                { label: "Currently", value: "Product Lead · Scotiabank Digital" },
+                { label: "Currently", value: "Senior Product Lead · Scotiabank Digital" },
                 { label: "Open to", value: "Senior PM & product leadership roles" },
                 { label: "Location", value: "Toronto — open to relocation" },
               ].map((f) => (

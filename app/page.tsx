@@ -120,7 +120,7 @@ const navLinks = [
   {
     index: "02",
     label: "Resume",
-    description: "8+ years of product leadership across financial services and beyond.",
+    description: "Roughly 8 years of product leadership across financial services and beyond.",
     href: "/resume",
     icon: <ExperienceIcon />,
   },
@@ -204,7 +204,7 @@ export default function Home() {
 
           {/* Top label row */}
           <div className="flex items-center gap-4 mb-7">
-            <span className="text-xs tracking-[0.18em] uppercase text-[#999]">Product Manager</span>
+            <span className="text-xs tracking-[0.18em] uppercase text-[#999]">Product Lead</span>
             <span className="w-8 h-px bg-[#ddd]" />
             <span className="text-xs tracking-[0.18em] uppercase text-[#999]">Toronto</span>
           </div>
@@ -286,7 +286,7 @@ export default function Home() {
               <div className="flex items-start gap-6 mb-10 max-w-xl">
                 <div className="w-px h-12 bg-[#1a56ff] flex-shrink-0 mt-1 opacity-40" />
                 <p className="text-sm md:text-base text-[#888] leading-relaxed">
-                  8 years driving digital transformation in complex multi-market industries — shipping products that reach millions, reshape customer journeys, and bring AI from concept to production.
+                  Roughly 8 years driving digital transformation in complex multi-market industries — shipping products that reach millions, reshape customer journeys, and bring AI from concept to production.
                 </p>
               </div>
 
@@ -318,7 +318,7 @@ export default function Home() {
                 {[
                   {
                     company: "Scotiabank",
-                    role: "Product Lead",
+                    role: "Senior Product Lead",
                     period: "2020 — Present",
                     current: true,
                   },
