@@ -40,6 +40,8 @@ components/
 
 Minimal, editorial aesthetic — white background, black/gray text only, no color accents.
 
+**Exception — homepage:** `app/page.tsx` has a full-screen dark intro and one full-width section per project, each with its own bold background color (set in the `showcase` map there). The homepage nav is a transparent `mix-blend-difference` overlay; every other page keeps the white nav bar.
+
 All color values are hardcoded Tailwind arbitrary values rather than CSS variables:
 - Primary text: `text-[#111]`
 - Muted text: `text-[#666]` / `text-[#888]` / `text-[#999]`
@@ -51,7 +53,7 @@ Typography scale: `text-xs` labels (uppercase, tracked) → `text-sm` body → `
 ## Content
 
 All content is co-located with its page — no CMS or data layer:
-- **Work projects**: `app/work/page.tsx` — `projects` array at top of file
+- **Work projects**: `lib/projects.tsx` — `projects` array, shared by the Work page and the homepage
 - **AI projects**: `app/ai/page.tsx` — `projects` array at top of file
 - **Experience / skills**: `app/experience/page.tsx` — `experience` and `skills` arrays
 - **Contact links**: `app/contact/page.tsx` — `links` array and `mailto:` in `handleSubmit`

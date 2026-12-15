@@ -35,9 +35,9 @@ export default function AboutPage() {
             <div className="headshot-wrap relative overflow-hidden h-full">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/michael-headshot.jpg"
+                src="/michael-headshot.png"
                 alt="Michael Do"
-                className="headshot-img w-full h-full object-cover object-top"
+                className="headshot-img w-full h-full object-cover object-center"
               />
             </div>
           </div>
