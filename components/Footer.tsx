@@ -1,3 +1,7 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+
 const links = [
   {
     label: "Email",
@@ -31,10 +35,15 @@ const links = [
 ];
 
 export default function Footer() {
+  // The homepage ends on dark project sections, so its footer is dark too.
+  const dark = usePathname() === "/";
+
   return (
-    <footer className="border-t border-[#ebebeb]">
-      <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <span className="text-xs text-[#ccc]">Michael Do · Product Leader · Toronto</span>
+    <footer className={dark ? "bg-[#0d0d0d] text-[#f3f1ea]" : "border-t border-[#ebebeb]"}>
+      <div className="max-w-6xl mx-auto px-6 md:px-10 py-10 flex flex-col md:flex-row items-center justify-between gap-5">
+        <span className={`text-xs tracking-wide ${dark ? "text-[#f3f1ea]/40" : "text-[#bbb]"}`}>
+          Michael Do · Product Leader · Toronto
+        </span>
 
         {/* Icon CTAs */}
         <div className="flex items-center gap-3">
@@ -45,7 +54,11 @@ export default function Footer() {
               target={l.href.startsWith("http") ? "_blank" : undefined}
               rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
               aria-label={l.label}
-              className="w-9 h-9 flex items-center justify-center rounded-full border border-[#ebebeb] text-[#bbb] hover:text-[#1a56ff] hover:border-[#1a56ff]/30 hover:bg-[#eff3ff] transition-all duration-200"
+              className={`w-9 h-9 flex items-center justify-center rounded-full border transition-all duration-200 ${
+                dark
+                  ? "border-[#f3f1ea]/15 text-[#f3f1ea]/50 hover:text-[#f3f1ea] hover:border-[#f3f1ea]/40 hover:bg-[#f3f1ea]/5"
+                  : "border-[#ebebeb] text-[#bbb] hover:text-[#1a56ff] hover:border-[#1a56ff]/30 hover:bg-[#eff3ff]"
+              }`}
             >
               {l.icon}
             </a>
@@ -56,7 +69,9 @@ export default function Footer() {
           href="https://claude.ai/code"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 text-xs text-[#bbb] hover:text-[#111] transition-colors duration-200"
+          className={`flex items-center gap-1.5 text-xs transition-colors duration-200 ${
+            dark ? "text-[#f3f1ea]/40 hover:text-[#f3f1ea]" : "text-[#bbb] hover:text-[#111]"
+          }`}
         >
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
             <path d="M12 2C12 2 13.5 7 17 8.5C13.5 10 12 15 12 15C12 15 10.5 10 7 8.5C10.5 7 12 2 12 2Z" fill="currentColor" />
@@ -65,7 +80,6 @@ export default function Footer() {
           </svg>
           Built with Claude Code
         </a>
-
       </div>
     </footer>
   );

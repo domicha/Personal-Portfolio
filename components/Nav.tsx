@@ -9,7 +9,7 @@ export default function Nav() {
   // Homepage: transparent overlay that inverts against whatever section is beneath it.
   if (pathname === "/") {
     return (
-      <nav className="fixed top-0 left-0 right-0 z-50 text-white mix-blend-difference">
+      <nav className="home-nav fixed top-0 left-0 right-0 z-50 text-white mix-blend-difference">
         <div className="px-6 md:px-10 h-20 flex items-start justify-between pt-6">
           <Link href="/" className="leading-tight">
             <span className="block text-sm font-semibold tracking-tight">Michael Do</span>

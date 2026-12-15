@@ -1,27 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { projects } from "@/lib/projects";
 import ProjectCard from "@/components/ProjectCard";
+import { Reveal, ScrollSection } from "@/components/ScrollSection";
+import Preloader from "@/components/Preloader";
 
 // Homepage-only presentation for each case study, keyed by project index.
 // Colours are an original palette, not the companies' brand colours.
 const showcase: Record<
   string,
-  { bg: string; fg: string; impact: string; layout: "phones" | "wide" }
+  { bg: string; fg: string; impact: string; layout: "phones" | "wide" | "metrics" }
 > = {
-  "01": { bg: "#1f3d2b", fg: "#f3f1ea", layout: "phones", impact: "Lifted onboarding completion to 45%, up from 30%." },
-  "02": { bg: "#1d3fd6", fg: "#f3f1ea", layout: "wide",   impact: "+20 NPS across 2M+ active Canadian users." },
-  "03": { bg: "#f1ede4", fg: "#111111", layout: "phones", impact: "3M+ active users and a 20% increase in engagement." },
-  "04": { bg: "#c2491d", fg: "#f3f1ea", layout: "wide",   impact: "130+ brand sites migrated, with 27% reader engagement growth." },
-  "05": { bg: "#c9bfe0", fg: "#111111", layout: "wide",   impact: "8% more client bookings, plus a new recurring revenue stream." },
+  "01": { bg: "#d9a521", fg: "#111111", layout: "metrics", impact: "Onboarding completion up from 30% to 45%, and time-to-first-trade cut from 4 days to 1.5." },
+  "02": { bg: "#1f3d2b", fg: "#f3f1ea", layout: "phones",  impact: "One app for 40K wealth clients and $436B in assets, across 5 markets." },
+  "03": { bg: "#1d3fd6", fg: "#f3f1ea", layout: "wide",    impact: "20% growth in money transfers and 30% less transaction friction for 2M+ users." },
+  "04": { bg: "#f1ede4", fg: "#111111", layout: "phones",  impact: "99.9% uptime and 35% fewer high-severity app crashes." },
+  "05": { bg: "#c2491d", fg: "#f3f1ea", layout: "wide",    impact: "130+ brand sites migrated, with 27% reader engagement growth." },
+  "06": { bg: "#c9bfe0", fg: "#111111", layout: "wide",    impact: "8% more client bookings, plus a new recurring revenue stream." },
 };
 
 const contacts = [
   { label: "Email", href: "mailto:ddomichael.work@gmail.com" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/michael-do-product/" },
+  { label: "GitHub", href: "https://github.com/domicha" },
   { label: "Resume", href: "/resume" },
 ];
 
@@ -44,12 +48,22 @@ const heroLines = [
   { words: ["use", "every", "day."], dim: true },
 ];
 const KEY_WORDS = ["products", "millions"];
-const WORD_STAGGER_MS = 80;
+// Line-by-line entrance: each line starts LINE_STAGGER_MS after the previous,
+// with a small ripple across its words.
+const LINE_STAGGER_MS = 140;
+const WORD_RIPPLE_MS = 45;
 const WORD_DURATION_MS = 900;
-const TOTAL_WORDS = heroLines.reduce((n, l) => n + l.words.length, 0);
+const wordDelay = (line: number, word: number) => line * LINE_STAGGER_MS + word * WORD_RIPPLE_MS;
+const LAST_WORD_DELAY = wordDelay(
+  heroLines.length - 1,
+  heroLines[heroLines.length - 1].words.length - 1
+);
 // Underlines draw once the last word has settled, one after the other.
 const keyDelay = (w: string) =>
-  (TOTAL_WORDS - 1) * WORD_STAGGER_MS + WORD_DURATION_MS - 150 + KEY_WORDS.indexOf(w) * 180;
+  LAST_WORD_DELAY + WORD_DURATION_MS - 150 + KEY_WORDS.indexOf(w) * 180;
+
+// The preloader plays once per page load, not on client-side returns to "/".
+let introPlayed = false;
 
 function KeyWord({ word, delay }: { word: string; delay: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -82,6 +96,18 @@ function KeyWord({ word, delay }: { word: string; delay: number }) {
 
 export default function Home() {
   const mainRef = useRef<HTMLElement>(null);
+  const [showPreloader] = useState(() => !introPlayed);
+  const [intro, setIntro] = useState<"pending" | "go">(() => (introPlayed ? "go" : "pending"));
+
+  // Fires as the preloader starts wiping: hero title and nav enter immediately.
+  const reveal = useCallback(() => {
+    introPlayed = true;
+    setIntro("go");
+  }, []);
+
+  useEffect(() => {
+    if (intro === "go") document.documentElement.classList.add("intro-done");
+  }, [intro]);
 
   useEffect(() => {
     const els = mainRef.current?.querySelectorAll(".fade-in") ?? [];
@@ -107,7 +133,12 @@ export default function Home() {
 
   return (
     // -mt-14 cancels the layout's top padding: the homepage nav is an overlay.
-    <main ref={mainRef} className="-mt-14">
+    <main ref={mainRef} data-intro={intro} className="-mt-14">
+      {showPreloader && <Preloader onReveal={reveal} />}
+      {/* Without JavaScript, skip the preloader and show everything. */}
+      <noscript>
+        <style>{`.preloader{display:none!important}main[data-intro] .hero-word,main[data-intro] .hero-key::before{animation-play-state:running!important}main[data-intro] .fade-in{opacity:1!important;transform:none!important}.home-nav{opacity:1!important}`}</style>
+      </noscript>
       {/* ── Intro ── */}
       <section className="relative min-h-[100svh] bg-[#0d0d0d] text-[#f3f1ea] px-6 md:px-10 flex flex-col">
         <div className="flex-1 flex items-center pt-28 pb-10">
@@ -118,11 +149,10 @@ export default function Home() {
             {heroLines.map((line, li) => (
               <span key={li} aria-hidden="true" className={`block ${line.dim ? "text-[#f3f1ea]/40" : ""}`}>
                 {line.words.map((w, wi) => {
-                  const i = heroLines.slice(0, li).reduce((n, l) => n + l.words.length, 0) + wi;
                   const isKey = KEY_WORDS.includes(w);
                   return (
                     <span key={wi}>
-                      <span className="hero-word" style={{ animationDelay: `${i * WORD_STAGGER_MS}ms` }}>
+                      <span className="hero-word" style={{ animationDelay: `${wordDelay(li, wi)}ms` }}>
                         {isKey ? <KeyWord word={w} delay={keyDelay(w)} /> : w}
                       </span>
                       {wi < line.words.length - 1 && " "}
@@ -188,33 +218,37 @@ export default function Home() {
       </section>
 
       {/* ── Projects ── */}
-      <div id="work">
+      {/* ── Projects ── */}
+      {/* Dark canvas behind the sections, visible while each one is still inset. */}
+      <div id="work" className="bg-[#0d0d0d]">
         {projects.map((p) => {
           const s = showcase[p.index];
           if (!s) return null;
           return (
-            <section
-              key={p.index}
-              style={{ backgroundColor: s.bg, color: s.fg }}
-              className="px-6 md:px-10 py-24 md:py-32"
-            >
+            <ScrollSection key={p.index} bg={s.bg} fg={s.fg} className="px-6 md:px-10 py-24 md:py-32">
               <div className="max-w-6xl mx-auto">
-                <div className="fade-in flex items-baseline justify-between text-xs uppercase tracking-[0.18em] opacity-70 mb-6">
-                  <span>{p.company}</span>
-                  <span className="tabular-nums">
-                    {p.index} · {p.period}
-                  </span>
-                </div>
+                {/* Staggered reveal once the section locks in: title → summary → card */}
+                <Reveal className="mb-14 md:mb-20">
+                  <div className="flex items-baseline justify-between text-xs uppercase tracking-[0.18em] opacity-70 mb-6">
+                    <span>{p.company}</span>
+                    <span className="tabular-nums">
+                      {p.index} · {p.period}
+                    </span>
+                  </div>
+                  <h3 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1] max-w-4xl">
+                    {p.title}
+                  </h3>
+                </Reveal>
 
-                <h2 className="fade-in text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1] max-w-4xl mb-14 md:mb-20">
-                  {p.title}
-                </h2>
-
-                <div className="fade-in mb-14 md:mb-20">
+                <Reveal delay={0.3} className="mb-14 md:mb-20">
                   <ProjectCard project={p} bg={s.bg} fg={s.fg} layout={s.layout} />
-                </div>
+                </Reveal>
 
-                <div className="fade-in flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-t pt-8" style={{ borderColor: `${s.fg}33` }}>
+                <Reveal
+                  delay={0.15}
+                  className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-t pt-8"
+                  style={{ borderColor: `${s.fg}33` }}
+                >
                   <p className="text-lg md:text-2xl font-medium tracking-tight max-w-2xl leading-snug">
                     {s.impact}
                   </p>
@@ -225,9 +259,9 @@ export default function Home() {
                     <span className="underline underline-offset-4 decoration-1">See project</span>
                     <span className="transition-transform group-hover:translate-x-1">→</span>
                   </Link>
-                </div>
+                </Reveal>
               </div>
-            </section>
+            </ScrollSection>
           );
         })}
       </div>

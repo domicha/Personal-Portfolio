@@ -1,26 +1,14 @@
 "use client";
 
 import Script from "next/script";
+import { facts, values } from "@/lib/about";
 
 const links = [
   { label: "ddomichael.work@gmail.com", href: "mailto:ddomichael.work@gmail.com" },
   { label: "linkedin.com/in/domicha", href: "https://www.linkedin.com/in/domicha" },
 ];
 
-const values = [
-  {
-    title: "Strategy meets execution",
-    body: "Clear long-term direction, close enough to the work to unblock teams and decide fast.",
-  },
-  {
-    title: "Clarity in complexity",
-    body: "Turning ambiguity into a crisp problem statement and a path forward.",
-  },
-  {
-    title: "People-first leadership",
-    body: "Coaching PMs and building trust so cross-functional teams do their best work.",
-  },
-];
+
 
 export default function AboutPage() {
   return (
@@ -47,11 +35,7 @@ export default function AboutPage() {
 
         {/* Quick facts */}
         <dl className="mt-12 grid sm:grid-cols-3 gap-6 border-t border-[#ebebeb] pt-8">
-          {[
-            { label: "Currently", value: "Senior Product Lead · Scotiabank Digital" },
-            { label: "Open to", value: "Senior PM & product leadership roles" },
-            { label: "Location", value: "Toronto — open to relocation" },
-          ].map((f) => (
+          {facts.map((f) => (
             <div key={f.label} className="text-sm">
               <dt className="text-[#bbb] mb-1">{f.label}</dt>
               <dd className="text-[#555]">{f.value}</dd>

@@ -15,11 +15,32 @@ export type Project = {
   images: { src: string; alt: string }[];
 };
 
+// Roles, periods and claims follow the 2026 resume (public/resume.pdf).
 export const projects: Project[] = [
   {
     index: "01",
     company: "Scotiabank Digital",
-    role: "Product Lead, Wealth Management",
+    role: "Product Lead, Onboarding & Activation",
+    period: "2024 — Present",
+    title: "Revitalizing Onboarding for Scotia iTRADE & Wealth Management",
+    url: "https://www.scotiaitrade.com/en/home.html",
+    urlLabel: "scotiaitrade.com",
+    summary:
+      "Owned the first-90-day onboarding journey for advised Wealth Management clients across 5 markets — from first login after account opening to first advisor interaction — alongside client onboarding for Scotia iTRADE direct investors. Defined early engagement signals (first transaction, first advisor touchpoint, profile completion) as leading indicators of retention, and used them to prioritize the onboarding roadmap over feature requests with no early-lifecycle impact.",
+    product:
+      "Deployed a standardized digital onboarding experience that reduced activation time and improved funding. Led the shift from advisor-assisted to self-service onboarding for eligible client segments, cutting manual touchpoints in the first 30 days while staying compliant across jurisdictions, and partnered with advisor teams to map the hand-offs between digital self-onboarding and advisor intervention, removing the friction that caused transaction abandonment.",
+    impact: [
+      { metric: "14%", label: "funded account growth in month one" },
+      { metric: "45%", label: "onboarding completion, up from 30%" },
+      { metric: "1.5d", label: "time-to-first-trade, down from 4 days" },
+    ],
+    tags: ["Onboarding", "Activation", "Wealth Management", "Direct Investing"],
+    images: [],
+  },
+  {
+    index: "02",
+    company: "Scotiabank Digital",
+    role: "Product Lead, Onboarding & Activation",
     period: "2024 — Present",
     title: "Scotia Wealth Management Mobile App",
     url: "https://www.scotiawealthmanagement.com/ca/en/services/wealth-mobile-app.html",
@@ -27,13 +48,13 @@ export const projects: Project[] = [
     summary:
       "Led end-to-end strategy and launch of the Scotia Wealth Management mobile app — bringing 40K wealth clients and $436B in AUM onto a unified self-serve digital experience for the first time. The app consolidated five wealth divisions (ScotiaMcLeod, Scotia iTRADE, Jarislowsky Fraser, Scotiatrust, and Private Investment Counsel) into a single authenticated experience, launching to 25K Canadian clients and scaling across 5 international markets.",
     product:
-      "Built on top of Scotiabank's existing app infrastructure, the platform delivers biometric sign-in, real-time portfolio dashboards, asset mix breakdowns, holdings detail, transaction history, and document management for statements and tax slips. Owned the multi-quarter roadmap for self-service transactions, advisor workflows, and real-time data integrations — alongside API and service-layer strategy that standardized contracts and cut duplicate build across markets.",
+      "Built on top of Scotiabank's existing app infrastructure, the platform delivers biometric sign-in, real-time portfolio dashboards, asset mix breakdowns, holdings detail, transaction history, and document management for statements and tax slips. Owned the roadmap spanning self-service transactions, mobile adoption, and real-time data integrations — bridging product, advisor, and platform teams to keep delivery aligned with business outcomes across 5 regions, domestic and international.",
     impact: [
-      { metric: "14%", label: "funded account growth in month one" },
-      { metric: "45%", label: "onboarding completion, up from 30%" },
-      { metric: "1.5d", label: "time-to-first-trade, down from 4 days" },
+      { metric: "40K", label: "wealth clients on one app" },
+      { metric: "$436B", label: "in assets under management" },
+      { metric: "5", label: "domestic & international markets" },
     ],
-    tags: ["Wealth Management", "Mobile", "Platform Strategy", "API Architecture"],
+    tags: ["Wealth Management", "Mobile", "Platform Strategy", "Real-time Data"],
     images: [
       {
         src: "https://www.scotiawealthmanagement.com/content/experience-fragments/scotiabank/swm/swm_app_and_web_lp/swm-app-lp---chapters---secure---en/master/_jcr_content/root/section_container_co/section-container-par/image.img.png/1704485888728.png",
@@ -50,23 +71,23 @@ export const projects: Project[] = [
     ],
   },
   {
-    index: "02",
+    index: "03",
     company: "Scotiabank Digital",
-    role: "Senior PM, Retail & Business Platforms",
+    role: "Senior Product Manager, Payments",
     period: "2021 — 2024",
-    title: "Scotia Online Banking Platform",
+    title: "Scotia Online Banking & Payments",
     url: "https://www.scotiabank.com/ca/en/personal/bank-your-way/app-and-online/online-banking.html",
     urlLabel: "scotiabank.com — online banking",
     summary:
-      "Owned strategy and full GTM execution for the redesign of Scotia's online banking platform, now used by 2 million+ active Canadians. Led the modernization of a legacy web client through a phased migration that de-risked delivery for existing users while meeting compliance, accessibility, and fraud prevention requirements across a complex, high-traffic platform.",
+      "Owned the payments product strategy across Scotiabank's web and app platforms for 2M+ active users, unifying the money-movement experience across both channels as part of the platform rollout. Spearheaded web and mobile A/B testing across checkout and transaction flows — optimizing error handling and re-entry points — and used customer research, competitive analysis, and performance metrics to guide roadmap decisions.",
     product:
-      "The platform covers bill payment with recurring options, Interac e-Transfer, international money transfers, investment monitoring, free TransUnion credit score, Scotia InfoAlerts, and direct deposit setup. Drove a rigorous A/B testing and experimentation programme — using customer research and performance data to continuously reduce friction and grow engagement across retail and business segments.",
+      "The platform covers bill payment with recurring options, Interac e-Transfer, international money transfers, and direct deposit setup. Led the Apple Pay and Google Pay integration, enabling tokenized card provisioning and contactless mobile payments, and partnered with engineering and risk/fraud teams to keep approval friction low without compromising security across web and mobile.",
     impact: [
-      { metric: "2M+", label: "active Canadian users" },
-      { metric: "+20", label: "NPS improvement" },
+      { metric: "2M+", label: "active users" },
       { metric: "20%", label: "growth in money transfers" },
+      { metric: "30%", label: "reduction in transaction friction" },
     ],
-    tags: ["Web Platform", "GTM", "A/B Testing", "Accessibility"],
+    tags: ["Payments", "Web & Mobile", "A/B Testing", "Apple Pay & Google Pay"],
     images: [
       {
         src: "/scotiabank-online-banking.png",
@@ -75,23 +96,23 @@ export const projects: Project[] = [
     ],
   },
   {
-    index: "03",
+    index: "04",
     company: "Scotiabank Digital",
-    role: "Product Manager, Retail & Business Platforms",
+    role: "Product Manager, Platform and API",
     period: "2020 — 2021",
-    title: "Scotia Mobile Banking App",
+    title: "Scotia Mobile Banking Platform",
     url: "https://www.scotiabank.com/ca/en/personal/ways-to-bank/mobile-tablet/mobile-banking-app.html",
     urlLabel: "scotiabank.com — mobile app",
     summary:
-      "Delivered a new unified mobile banking experience adopted by 3 million+ active users. Consolidated key product lines — InfoAlerts, SelectPay (BNPL), and Money Movement — into a single cohesive app, and introduced AI-powered bill payment features that improved transaction success by 7%. Partnered with analytics to turn large datasets into segmentation insights across retail, SMB, and wealth.",
+      "Drove the API and service-layer strategy behind Scotiabank's mobile banking app, defining standardized APIs with engineering that prevented duplicate builds and let other teams scale on the same foundation. Owned product strategy and GTM for InfoAlerts (enterprise client notifications), SelectPay (buy now, pay later), and money movement, driving a 10% engagement lift.",
     product:
-      "The app features quick-access shortcuts for everyday tasks, fast bill payments and transfers, an in-app Help Center, and optimized performance across iOS and Android. AI-powered routing logic was embedded directly into the payment and alerts experience — improving reliability and reducing failed transactions at scale.",
+      "Partnered with engineering to redesign the platform architecture, improving reliability to 99.9% uptime and cutting high-severity app crashes by 35% — directly protecting the customer-facing app experience. Worked with engineering leads to weigh platform and infrastructure investment against feature roadmap demands, and made the case for platform health as a business priority with executive stakeholders.",
     impact: [
-      { metric: "3M+", label: "active users" },
-      { metric: "20%", label: "engagement increase" },
-      { metric: "7%", label: "transaction success lift via AI bill pay" },
+      { metric: "99.9%", label: "platform uptime" },
+      { metric: "35%", label: "fewer high-severity app crashes" },
+      { metric: "10%", label: "engagement lift" },
     ],
-    tags: ["Mobile", "BNPL", "AI Features", "iOS & Android"],
+    tags: ["Platform", "APIs", "Mobile", "iOS & Android"],
     images: [
       {
         src: "/scotia-mobile-home.webp",
@@ -108,7 +129,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    index: "04",
+    index: "05",
     company: "Postmedia Digital",
     role: "Product Manager, News & Engagement",
     period: "2019 — 2020",
@@ -145,9 +166,9 @@ export const projects: Project[] = [
     ],
   },
   {
-    index: "05",
+    index: "06",
     company: "WellnessLiving Systems",
-    role: "Product Manager, SaaS Platform",
+    role: "Product Manager, Engagement",
     period: "2019",
     title: "WellnessLiving Booking & Marketplace",
     url: "https://www.wellnessliving.com/features/online-booking/",

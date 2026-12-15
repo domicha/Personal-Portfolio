@@ -9,7 +9,7 @@ type Props = {
   project: Project;
   bg: string;
   fg: string;
-  layout: "phones" | "wide";
+  layout: "phones" | "wide" | "metrics";
 };
 
 const lift = { type: "spring", stiffness: 300, damping: 25 } as const;
@@ -49,21 +49,32 @@ export default function ProjectCard({ project: p, bg, fg, layout }: Props) {
           variants={{ rest: { scale: 1 }, hover: { scale: reduceMotion ? 1 : 1.04 } }}
           transition={zoom}
           className={
-            layout === "phones"
+            layout === "metrics"
+              ? "grid sm:grid-cols-3 gap-8 sm:gap-6 px-6 pt-10 pb-24 sm:px-10 sm:pt-14 sm:pb-28"
+              : layout === "phones"
               ? "grid grid-cols-3 gap-3 sm:gap-6 p-4 sm:p-8"
               : `grid gap-4 sm:gap-6 p-3 sm:p-5 ${p.images.length > 1 ? "sm:grid-cols-2" : ""}`
           }
         >
-          {p.images.map((img) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={img.src}
-              src={img.src}
-              alt={img.alt}
-              loading="lazy"
-              className={`w-full h-auto ${layout === "phones" ? "object-contain" : "rounded-sm"}`}
-            />
-          ))}
+          {layout === "metrics"
+            ? p.impact.map((m) => (
+                <div key={m.label}>
+                  <div className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight tabular-nums leading-none mb-3">
+                    {m.metric}
+                  </div>
+                  <div className="text-sm opacity-70 leading-snug max-w-[16rem]">{m.label}</div>
+                </div>
+              ))
+            : p.images.map((img) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={img.src}
+                  src={img.src}
+                  alt={img.alt}
+                  loading="lazy"
+                  className={`w-full h-auto ${layout === "phones" ? "object-contain" : "rounded-sm"}`}
+                />
+              ))}
         </motion.div>
       </div>
 
