@@ -7,6 +7,25 @@ import { projects } from "@/lib/projects";
 import ProjectCard from "@/components/ProjectCard";
 import { Reveal, ScrollSection } from "@/components/ScrollSection";
 import Preloader from "@/components/Preloader";
+import { GITHUB_URL, LINKEDIN_URL, SITE_URL } from "@/lib/site";
+
+// Structured data for search engines (schema.org Person).
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Michael Do",
+  jobTitle: "Senior Product Lead",
+  worksFor: { "@type": "Organization", name: "Scotiabank Digital" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Toronto",
+    addressRegion: "ON",
+    addressCountry: "CA",
+  },
+  image: `${SITE_URL}/michael-headshot.png`,
+  url: SITE_URL,
+  sameAs: [LINKEDIN_URL, GITHUB_URL],
+};
 
 // Homepage-only presentation for each case study, keyed by project index.
 // Colours are an original palette, not the companies' brand colours.
@@ -24,8 +43,8 @@ const showcase: Record<
 
 const contacts = [
   { label: "Email", href: "mailto:ddomichael.work@gmail.com" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/michael-do-product/" },
-  { label: "GitHub", href: "https://github.com/domicha" },
+  { label: "LinkedIn", href: LINKEDIN_URL },
+  { label: "GitHub", href: GITHUB_URL },
   { label: "Resume", href: "/resume" },
 ];
 
@@ -134,6 +153,10 @@ export default function Home() {
   return (
     // -mt-14 cancels the layout's top padding: the homepage nav is an overlay.
     <main ref={mainRef} data-intro={intro} className="-mt-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+      />
       {showPreloader && <Preloader onReveal={reveal} />}
       {/* Without JavaScript, skip the preloader and show everything. */}
       <noscript>
@@ -173,7 +196,7 @@ export default function Home() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={l.src}
-                  alt={l.name}
+                  alt={`${l.name} logo`}
                   className="max-w-full max-h-full w-full h-full object-contain object-left opacity-60 hover:opacity-100 transition-opacity duration-300"
                   style={{ filter: l.filter }}
                 />
@@ -211,7 +234,7 @@ export default function Home() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/michael-headshot.png"
-            alt="Michael Do"
+            alt="Black-and-white headshot of Michael Do, smiling"
             className="w-20 h-24 sm:w-24 sm:h-32 object-cover object-center grayscale contrast-110"
           />
         </div>

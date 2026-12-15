@@ -20,7 +20,7 @@ export default function AboutPage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/michael-headshot.png"
-            alt="Michael Do"
+            alt="Headshot of Michael Do, smiling, in a navy t-shirt against a light blue background"
             className="w-28 h-28 md:w-36 md:h-36 object-cover flex-shrink-0"
           />
           <div>

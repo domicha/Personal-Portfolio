@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "AI Projects — Michael Do",
-};
+export const metadata = pageMetadata({
+  title: "AI Projects",
+  description:
+    "AI-powered features, personalization, and data-driven product work from Michael Do at Scotiabank Digital.",
+  path: "/ai",
+});
 
 const projects = [
   {

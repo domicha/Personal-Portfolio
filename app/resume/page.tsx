@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Experience — Michael Do",
-};
+export const metadata = pageMetadata({
+  title: "Experience",
+  description:
+    "Michael Do's product experience across Scotiabank Digital, Postmedia Digital, and WellnessLiving, with a downloadable resume.",
+  path: "/resume",
+});
 
 const experience = [
   {

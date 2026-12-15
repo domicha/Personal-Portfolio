@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "fs/promises";
 import { join } from "path";
 
-export const alt = "Michael Do — AI Product Manager";
+export const alt = "Michael Do, product leader in Toronto: preview card with headshot and career highlights";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
