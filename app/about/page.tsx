@@ -2,10 +2,11 @@
 
 import Script from "next/script";
 import { facts, values } from "@/lib/about";
+import { LINKEDIN_URL } from "@/lib/site";
 
 const links = [
   { label: "ddomichael.work@gmail.com", href: "mailto:ddomichael.work@gmail.com" },
-  { label: "linkedin.com/in/domicha", href: "https://www.linkedin.com/in/domicha" },
+  { label: "linkedin.com/in/michael-do-product", href: LINKEDIN_URL },
 ];
 
 
