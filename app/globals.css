@@ -243,3 +243,56 @@ body {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ── Homepage hero title ── */
+@keyframes hero-word-in {
+  from { opacity: 0; transform: translateY(28px); filter: blur(8px); }
+  to   { opacity: 1; transform: translateY(0);    filter: blur(0px); }
+}
+.hero-word {
+  display: inline-block;
+  animation: hero-word-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Key words: a bar draws left-to-right under the word, then sweeps up to fill it on hover. */
+@keyframes hero-key-draw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.hero-key {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  padding: 0 0.06em;
+  margin: 0 -0.06em;
+  cursor: default;
+  transition: transform 0.45s cubic-bezier(0.22, 1.4, 0.36, 1),
+              color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-key::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0; right: 0; bottom: 0.04em;
+  height: 0.09em;
+  background: #f3f1ea;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: hero-key-draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) var(--key-delay, 1.5s) both;
+  transition: height 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              bottom 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-key:hover { color: #0d0d0d; }
+.hero-key:hover::before { height: 0.92em; bottom: 0.08em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word { animation: none; opacity: 1; filter: none; transform: none; }
+  .hero-key::before { animation: none; transform: scaleX(1); }
+  .hero-key { transition: color 0.01ms; }
+  .hero-key::before { transition: none; }
+}
+
+/* ── Project card glass bar links ── */
+.glass-link { transition: background-color 0.2s ease; }
+.glass-link:hover,
+.glass-link:focus-visible { background-color: color-mix(in srgb, currentColor 14%, transparent); outline: none; }

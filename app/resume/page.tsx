@@ -94,24 +94,13 @@ export default function ExperiencePage() {
   return (
     <main className="min-h-screen px-6 py-16 max-w-6xl mx-auto">
       {/* Header */}
-      <div className="mb-16 pb-10 border-b border-[#ebebeb] flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <div className="mb-16 pb-10 border-b border-[#ebebeb]">
         <div>
           <p className="text-xs tracking-[0.15em] uppercase text-[#999] mb-4">Background</p>
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-[#111]">
             Experience
           </h1>
         </div>
-        <a
-          href="/resume.pdf"
-          download="Michael_Do_Resume_2026.pdf"
-          className="inline-flex items-center gap-2.5 text-sm font-semibold px-6 py-3 rounded-full bg-[#1a56ff] text-white hover:bg-[#1240d6] hover:shadow-[0_4px_20px_rgba(26,86,255,0.35)] active:scale-95 transition-all duration-200 w-fit"
-        >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          Download Resume
-        </a>
       </div>
 
       <div className="grid md:grid-cols-3 gap-12">

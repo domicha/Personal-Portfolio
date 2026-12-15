@@ -10,15 +10,15 @@ const links = [
 const values = [
   {
     title: "Strategy meets execution",
-    body: "I bridge the gap between long-term vision and day-to-day delivery — setting clear direction while staying close enough to the work to unblock teams and make fast decisions.",
+    body: "Clear long-term direction, close enough to the work to unblock teams and decide fast.",
   },
   {
     title: "Clarity in complexity",
-    body: "Whether navigating multi-jurisdictional compliance, aligning 5 markets, or synthesizing messy user data — I thrive on turning ambiguity into a crisp problem statement and a path forward.",
+    body: "Turning ambiguity into a crisp problem statement and a path forward.",
   },
   {
     title: "People-first leadership",
-    body: "I invest heavily in the people around me. Coaching PMs, building trust with engineering partners, and creating conditions for cross-functional teams to do their best work is core to how I operate.",
+    body: "Coaching PMs and building trust so cross-functional teams do their best work.",
   },
 ];
 
@@ -26,61 +26,38 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen">
 
-      {/* ── Hero: Photo + Intro ── */}
-      <section className="max-w-6xl mx-auto px-6 pt-14">
-        <div className="grid md:grid-cols-2 gap-0">
-
-          {/* Left — Photo */}
-          <div className="headshot-border-wrap h-64 md:h-[520px]">
-            <div className="headshot-wrap relative overflow-hidden h-full">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/michael-headshot.png"
-                alt="Michael Do"
-                className="headshot-img w-full h-full object-cover object-center"
-              />
-            </div>
-          </div>
-
-          {/* Right — Content */}
-          <div className="md:pl-16 py-10 md:py-14 flex flex-col justify-center">
-            <p className="text-xs tracking-[0.18em] uppercase text-[#999] mb-5">
+      {/* ── Intro ── */}
+      <section className="max-w-6xl mx-auto px-6 pt-16 pb-14">
+        <div className="flex flex-col sm:flex-row sm:items-end gap-8">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/michael-headshot.png"
+            alt="Michael Do"
+            className="w-28 h-28 md:w-36 md:h-36 object-cover flex-shrink-0"
+          />
+          <div>
+            <p className="text-xs tracking-[0.18em] uppercase text-[#999] mb-3">
               Product Lead · Toronto
             </p>
-            <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-[#111] leading-[1.04] mb-7">
+            <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-[#111] leading-[1.04]">
               Michael Do
             </h1>
-            <p className="text-lg text-[#555] leading-relaxed mb-6">
-              Strategic product leader with roughly 8 years building digital products
-              at scale — across financial services, media, and SaaS.
-            </p>
-            <p className="text-base text-[#777] leading-relaxed mb-6">
-              I&apos;ve shipped a unified mobile banking app to 3M+ Canadians,
-              launched a wealth platform across 5 international markets, and led
-              AI-powered personalization features that moved the needle on
-              activation, engagement, and revenue.
-            </p>
-            <p className="text-base text-[#777] leading-relaxed mb-10">
-              My leadership style blends strategic vision with hands-on
-              execution — equally comfortable presenting to executives and
-              working through technical decisions with an engineering team.
-            </p>
-
-            {/* Quick facts */}
-            <div className="space-y-3 border-t border-[#ebebeb] pt-8">
-              {[
-                { label: "Currently", value: "Senior Product Lead · Scotiabank Digital" },
-                { label: "Open to", value: "Senior PM & product leadership roles" },
-                { label: "Location", value: "Toronto — open to relocation" },
-              ].map((f) => (
-                <div key={f.label} className="flex gap-6 text-sm">
-                  <span className="text-[#bbb] w-20 flex-shrink-0">{f.label}</span>
-                  <span className="text-[#555]">{f.value}</span>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
+
+        {/* Quick facts */}
+        <dl className="mt-12 grid sm:grid-cols-3 gap-6 border-t border-[#ebebeb] pt-8">
+          {[
+            { label: "Currently", value: "Senior Product Lead · Scotiabank Digital" },
+            { label: "Open to", value: "Senior PM & product leadership roles" },
+            { label: "Location", value: "Toronto — open to relocation" },
+          ].map((f) => (
+            <div key={f.label} className="text-sm">
+              <dt className="text-[#bbb] mb-1">{f.label}</dt>
+              <dd className="text-[#555]">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* ── Values ── */}
